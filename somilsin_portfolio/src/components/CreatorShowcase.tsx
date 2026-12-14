@@ -1,6 +1,22 @@
+import { useEffect, useState } from "react";
+
 const creatorUrl = "https://somilsin.github.io/Artificial-Intelligence/my-creator-portfolio/";
 
 export default function CreatorShowcase() {
+  const [audience, setAudience] = useState<{ followers: number; followerDate: string; reels: { slug: string; displayed_views: string; checked_at: string }[] } | null>(null);
+  const date = (value: string) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+  useEffect(() => {
+    let active = true;
+    fetch(`${creatorUrl}metrics.json`, { cache: "no-cache" }).then(response => {
+      if (!response.ok) throw new Error("Metrics unavailable");
+      return response.json();
+    }).then(metrics => {
+      if (active && Number.isFinite(metrics.instagram?.total_followers) && Array.isArray(metrics.instagram_reels)) {
+        setAudience({ followers: metrics.instagram.total_followers, followerDate: metrics.instagram.followers_checked_at || metrics.instagram.checked_at, reels: metrics.instagram_reels.filter((reel: { slug: string }) => ["connection", "solitude"].includes(reel.slug)).sort((a: { rank: number }, b: { rank: number }) => a.rank - b.rank) });
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   const media = `${import.meta.env.BASE_URL}media/`;
   const links = [["Explore my creator portfolio", creatorUrl], ["Instagram", "https://www.instagram.com/yours_trulyhq/"], ["YouTube", "https://www.youtube.com/@YoursTrulyHQ"], ["AI explainer", "https://www.youtube.com/watch?v=Dd-k03EHi2s"], ["Brand collaborations", `${creatorUrl}#contact`]];
   return (
@@ -31,7 +47,8 @@ export default function CreatorShowcase() {
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {[["Emotions", "Small stories about connection, solitude and finding the courage to keep going."], ["Space", "Cosmic scale and familiar feelings, brought together through a graphite aesthetic."], ["Curiosity", "AI and science explainers on Pencil Science by YoursTrulyHQ."]].map(([title, text]) => <div key={title} className="reveal border-t border-[color:var(--color-border)] pt-6"><h3 className="serif-display text-3xl">{title}</h3><p className="prose-editorial mt-4">{text}</p></div>)}
         </div>
-        <p className="reveal mt-8 text-sm leading-relaxed text-[color:var(--color-foreground)]/65">The creator portfolio includes an audience snapshot checked on 23 November 2026, selected public videos and contact details for collaborations.</p>
+        {audience && <p className="mt-8 text-sm leading-relaxed text-[color:var(--color-foreground)]/65" data-creator-audience>My Instagram audience: {audience.followers.toLocaleString("en-GB")} followers, checked {date(audience.followerDate)}. {audience.reels.map(reel => <span key={reel.slug}>{reel.slug[0].toUpperCase() + reel.slug.slice(1)}: {reel.displayed_views} lifetime views, checked {date(reel.checked_at)}. </span>)}<a className="underline underline-offset-4" href={`${creatorUrl}metrics.json`}>View the dated metrics ↗</a></p>}
+        <p className="reveal mt-8 text-sm leading-relaxed text-[color:var(--color-foreground)]/65">My creator portfolio includes dated audience figures, selected public videos and contact details for collaborations.</p>
       </div>
     </section>
   );

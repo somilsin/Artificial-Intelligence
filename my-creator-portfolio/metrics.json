@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-23T08:00:01Z",
+  "checked_at": "2026-12-14T05:38:59.539219+00:00",
   "snapshot_type": "manually verified native platform dashboards and public content pages",
   "instagram": {
     "handle": "yours_trulyhq",
@@ -12,26 +12,32 @@
     "non_follower_view_share_percent": 96.8,
     "profile_visits": 890,
     "external_link_taps": 3,
-    "total_followers": 3908,
+    "total_followers": 4657,
     "note": "Follower total is current, not followers gained. Views are not unique people. Dashboard totals may include paid activity.",
     "checked_at": "2026-11-23T08:00:01Z",
     "period_start": null,
     "period_end": null,
     "rounding": "Dashboard integer totals as displayed; percentages rounded to one decimal. Instagram did not expose calendar endpoints in the date menu.",
-    "interactions_per_100_views": 10.6
+    "interactions_per_100_views": 10.6,
+    "followers_checked_at": "2026-12-14T05:38:59.539219+00:00",
+    "latest_period_access": {
+      "observed_at": "2026-12-14T05:38:59.539219+00:00",
+      "status": "Data is currently unavailable",
+      "action": "Retained previous period values and original checked_at. Public grid view counts not exposed."
+    }
   },
   "youtube": {
     "handle": "YoursTrulyHQ",
-    "period_start": "2026-10-25",
-    "period_end": "2026-11-21",
+    "period_start": "2026-11-15",
+    "period_end": "2026-12-12",
     "source": "https://studio.youtube.com/channel/UCAIsLOKUoqi5aXzRFt3U-qQ/analytics/hub_overview",
-    "views": 20796,
-    "watch_hours": 44.4,
-    "net_subscriber_change": 20,
-    "total_subscribers": 99,
+    "views": 21268,
+    "watch_hours": 56.4,
+    "net_subscriber_change": 25,
+    "total_subscribers": 123,
     "note": "Subscriber total is current at observation. Period views, watch time and net subscriber change are from the Studio Advanced mode total. Channel totals can include multiple visibility states.",
-    "period": "25 October to 21 November 2026 (Last 28 days)",
-    "checked_at": "2026-11-23T08:00:01Z",
+    "period": "15 November to 12 December 2026 (Last 28 days)",
+    "checked_at": "2026-12-14T05:38:59.539219+00:00",
     "rounding": "Advanced mode exact view and net subscriber totals. Watch hours as displayed to one decimal."
   },
   "instagram_reels": [
@@ -69,7 +75,7 @@
       "title": "Longing",
       "public_displayed_views": "1.5K",
       "url": "https://www.youtube.com/shorts/_SCZIZpYaRc",
-      "checked_at": "2026-11-23T05:35:00Z",
+      "checked_at": "2026-12-14T05:38:59.539219+00:00",
       "source": "https://www.youtube.com/@YoursTrulyHQ/shorts",
       "definition": "Lifetime public display count; K suffix retained as shown."
     },
@@ -77,38 +83,39 @@
       "id": "Dd-k03EHi2s",
       "title": "How a VAE learns to invent digits",
       "full_native_title": "Deep Learning #1: How a VAE learns to invent digits it has never seen",
-      "public_displayed_views": "42",
+      "public_displayed_views": "49",
       "url": "https://www.youtube.com/watch?v=Dd-k03EHi2s",
       "format": "full-length AI explainer",
       "duration_displayed": "6:57",
       "source": "https://www.youtube.com/@YoursTrulyHQ/videos",
-      "checked_at": "2026-11-23T05:35:00Z",
+      "checked_at": "2026-12-14T05:38:59.539219+00:00",
       "definition": "Lifetime public display count; K suffix retained as shown."
     },
     {
       "id": "M34IasLdAbY",
       "title": "How does a tornado start spinning?",
-      "public_displayed_views": "599",
+      "public_displayed_views": "602",
       "url": "https://www.youtube.com/shorts/M34IasLdAbY",
-      "checked_at": "2026-11-23T05:35:00Z",
+      "checked_at": "2026-12-14T05:38:59.539219+00:00",
       "source": "https://www.youtube.com/@YoursTrulyHQ/shorts",
       "definition": "Lifetime public display count; K suffix retained as shown."
     }
   ],
   "refresh": "Static snapshot, not a live analytics connection. Public individual video views are lifetime display counts and not monthly totals.",
-  "verification_note": "Native Instagram Insights and YouTube Studio analytics refreshed on 23 November 2026. Individual public counts retain their own observed timestamps. No platform audiences are combined.",
+  "verification_note": "YouTube period totals and current Instagram followers checked on 14 December 2026. Instagram period metrics remain the verified 23 November snapshot because native Insights reports data unavailable. Individual counts retain their own observation dates. Platform audiences remain separate.",
   "instagram_reels_selection": "Three existing featured stories. Ranks compare only these selected reels; card order follows the portfolio layout.",
   "showcase": {
     "instagram": {
       "title": "Connection",
       "url": "https://www.instagram.com/reel/De8OuaeCG-H/",
-      "source": "https://www.instagram.com/yours_trulyhq/reels/"
+      "source": "https://www.instagram.com/yours_trulyhq/reels/",
+      "verification_note": "14 December: Connection retained. Infinity native page errors though embed resolves; complete public reel and matching poster not verified."
     },
     "youtube": {
       "title": "Memory",
       "url": "https://www.youtube.com/shorts/7DnCD9NrkyQ",
       "displayed_views": "2.2K",
-      "observed_date": "2026-11-24",
+      "observed_date": "2026-12-14",
       "source": "https://www.youtube.com/@YoursTrulyHQ/shorts",
       "definition": "Highest displayed lifetime views among graphite Shorts in the public channel list at observation."
     }

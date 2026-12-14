@@ -1,5 +1,6 @@
 """Build a portable static site. Unapproved content is preview only."""
 import argparse
+from datetime import datetime
 import html
 import json
 from pathlib import Path
@@ -22,6 +23,14 @@ for file in ('styles.css', 'script.js'):
 esc = html.escape
 links = data['links']
 newsletter_audience = data['newsletter_audience']
+creator_metrics = json.loads((ROOT.parent / 'my-creator-portfolio/metrics.json').read_text(encoding='utf-8'))
+creator_url = 'https://somilsin.github.io/Artificial-Intelligence/my-creator-portfolio/'
+def metric_date(value):
+    return datetime.fromisoformat(value.replace('Z', '+00:00')).strftime('%d %B %Y').lstrip('0')
+creator_audience = creator_metrics['instagram']
+creator_reels = sorted((item for item in creator_metrics['instagram_reels'] if item['slug'] in ('connection', 'solitude')), key=lambda item: item['rank'])
+creator_summary = f"My Instagram: {creator_audience['total_followers']:,} followers, checked {metric_date(creator_audience.get('followers_checked_at', creator_audience['checked_at']))}. " + ' '.join(f"{item['slug'].title()}: {item['displayed_views']} lifetime views, checked {metric_date(item['checked_at'])}." for item in creator_reels)
+
 
 def head(title, description, canonical, image='linkedin-banner.png'):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -154,6 +163,7 @@ page += f'''<a class="skip" href="#main">Skip to content</a>
 <div class="newsletter-card"><p>For a content project or brand collaboration, share your product, audience, goal and timeline. We can discuss a suitable scope before quoting. Sponsored work will be clearly disclosed.</p><a class="button primary" href="https://www.linkedin.com/services/page/94058134774a3686b1/">Explore company services ↗</a><a class="button" href="https://www.linkedin.com/company/inside-ai-by-somil/">Message Inside AI ↗</a><a class="button" href="{links['email']}">Email a project brief ↗</a></div></div></section>
 <section class="channels" id="channels" aria-labelledby="channels-title"><div class="wrap"><span class="label">05 / Keep in touch</span><h2 id="channels-title">Quick map to my different personas.</h2><p class="muted">Each platform gets a different side of me. AI, tech, code and a little fun along the way ❤️</p>
 <div class="channel-grid"><a class="channel-link" href="{links['medium']}"><span>Medium ↗</span><small>Follow the intuition, maths, diagrams and code all the way through</small></a><a class="channel-link" href="{links['substack']}"><span>Substack ↗</span><small>The full AI walkthroughs, straight to your inbox</small></a><a class="channel-link" href="{links['x']}"><span>X ↗</span><small>What’s happening in AI, why it matters and my unhinged take on it</small></a><a class="channel-link" href="{links['newsletter']}"><span>LinkedIn newsletter ↗</span><small>AI foundations and the person behind the work</small><small>{newsletter_audience['subscribers']:,} subscribers as of {esc(newsletter_audience['observed_date'])}</small></a></div>
+<p class="muted"><a href="{creator_url}">YoursTrulyHQ creator portfolio ↗</a><br>{esc(creator_summary)} <a href="{creator_url}metrics.json">Dated metrics ↗</a></p>
 <div class="newsletter-card"><p>Got an AI project or a brand collab in mind? Come say hey. Tell me what you’re building and what you need help with.</p><a class="button" href="{links['email']}">Business enquiries / collab ↗</a></div></div></section></main>'''
 page += footer() + '<script src="script.js" defer></script></body></html>'
 (out / 'index.html').write_text(page, encoding='utf-8')

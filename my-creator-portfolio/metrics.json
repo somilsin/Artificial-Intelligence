@@ -107,10 +107,11 @@
   "instagram_reels_selection": "Three existing featured stories. Ranks compare only these selected reels; card order follows the portfolio layout.",
   "showcase": {
     "instagram": {
-      "title": "Connection",
-      "url": "https://www.instagram.com/reel/De8OuaeCG-H/",
-      "source": "https://www.instagram.com/yours_trulyhq/reels/",
-      "verification_note": "19 December: Connection retained. The exact Infinity page did not expose a verifiable public player."
+      "title": "Infinity",
+      "url": "https://www.instagram.com/reel/Df88NKTiu1g/",
+      "source": "https://www.instagram.com/reel/Df88NKTiu1g/embed/",
+      "observed_date": "2026-12-19",
+      "verification_note": "Public Instagram embed played in Chrome in a credentialless iframe."
     },
     "youtube": {
       "title": "Memory",

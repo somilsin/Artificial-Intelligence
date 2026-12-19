@@ -10,6 +10,8 @@ const links = [
 ];
 
 const reading = [
+  { part: "01", series: "AI evaluation", title: "How my Python grader gave 4/4 to a copied answer sheet", topic: "AI evaluation · LinkedIn", href: "https://www.linkedin.com/pulse/how-my-python-grader-gave-44-copied-answer-sheet-somil-singh--5gi4c/" },
+  { part: "01", series: "World models", title: "Why my world model predicted tile 5 after four misses", topic: "World models · LinkedIn", href: "https://www.linkedin.com/pulse/why-my-world-model-predicted-tile-5-after-four-misses-somil-singh--psmdc/" },
   { part: "01", series: "Physics based LLMs", title: "Physics based LLMs 01: What am I actually predicting?", topic: "Overview · LinkedIn", href: "https://www.linkedin.com/pulse/physics-based-llms-01-what-am-i-actually-predicting-somil-singh--maomf/" },
   { part: "02", series: "Physics based LLMs", title: "Physics based LLMs 02. Fit the cart's velocity from position readings", topic: "Foundations · LinkedIn", href: "https://www.linkedin.com/pulse/physics-based-llms-02-fit-carts-velocity-from-somil-singh--fkszf/" },
   { part: "01", title: "How VAEs learn to generate new images", topic: "VAE · Overview", href: "https://medium.com/@thesomilsinghofficial/how-vaes-learn-to-generate-new-images-9ebfd7a6a508" },

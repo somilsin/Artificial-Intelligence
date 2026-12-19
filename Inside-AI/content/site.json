@@ -16,14 +16,14 @@
     "email": "mailto:insideaicosmos@gmail.com"
   },
   "newsletter_audience": {
-    "subscribers": 811,
-    "observed_date": "14 December 2026"
+    "subscribers": 816,
+    "observed_date": "18 December 2026"
   },
   "channel_highlights": {
     "LinkedIn": [
       {
-        "title": "Physics based LLMs 02. Fit the cart’s velocity from position readings",
-        "url": "https://www.linkedin.com/pulse/physics-based-llms-02-fit-carts-velocity-from-somil-singh--fkszf/"
+        "title": "How my Python grader gave 4/4 to a copied answer sheet",
+        "url": "https://www.linkedin.com/pulse/how-my-python-grader-gave-44-copied-answer-sheet-somil-singh--5gi4c/"
       }
     ],
     "X": [
@@ -274,6 +274,42 @@
       "image": "assets/physics-based-llms-02.png",
       "image_alt": "Cover from the published Physics based LLMs part 02 LinkedIn edition",
       "published": true
+    },
+    {
+      "part": "01",
+      "type": "Overview",
+      "model": "AI evaluation",
+      "series": "AI evaluation",
+      "title": "How my Python grader gave 4/4 to a copied answer sheet",
+      "description": "A four question example of how a grading script can reward a copied answer sheet.",
+      "image": "assets/linkedin-banner.png",
+      "image_alt": "Inside AI newsletter cover",
+      "published": true,
+      "newsletter": "https://www.linkedin.com/pulse/how-my-python-grader-gave-44-copied-answer-sheet-somil-singh--5gi4c/"
+    },
+    {
+      "part": "01",
+      "type": "Overview",
+      "model": "World models",
+      "series": "World models",
+      "title": "Why my world model predicted tile 5 after four misses",
+      "description": "A grid example of how a world model updates its prediction after observing a miss.",
+      "image": "assets/linkedin-banner.png",
+      "image_alt": "Inside AI newsletter cover",
+      "published": true,
+      "newsletter": "https://www.linkedin.com/pulse/why-my-world-model-predicted-tile-5-after-four-misses-somil-singh--psmdc/"
+    },
+    {
+      "part": "01",
+      "type": "Overview",
+      "model": "AI × Quant Interview",
+      "series": "AI × Quant Interview",
+      "title": "AI × Quant Interview #01. How did my agent read tomorrow’s report?",
+      "description": "A look at how future information can leak into an agent’s evaluation.",
+      "image": "assets/linkedin-banner.png",
+      "image_alt": "Inside AI newsletter cover",
+      "published": true,
+      "substack": "https://thesomilsingh.substack.com/p/ai-quant-interview-01-how-did-my"
     }
   ],
   "news": [

@@ -62,7 +62,7 @@ export const SOURCES: SourceRef[] = [
     cv: { label: "Framework codebase study", anchor: "#work" },
   },
 {
-  "claim": "Founder of Inside AI. Seven published LinkedIn lessons cover VAE, VQ VAE, GANs and physics based LLMs.",
+  "claim": "Founder of Inside AI. Nine published LinkedIn lessons cover topics including generative models, world models and AI evaluation.",
   "section": "Inside AI",
   "repo": "somilsin/Artificial-Intelligence",
   "repoPath": "/tree/main/Inside-AI",

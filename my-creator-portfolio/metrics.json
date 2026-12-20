@@ -1,45 +1,46 @@
 {
-  "checked_at": "2026-12-19T05:10:40.745Z",
+  "checked_at": "2026-12-20T04:48:23.653Z",
   "snapshot_type": "manually verified native platform dashboards and public content pages",
   "instagram": {
     "handle": "yours_trulyhq",
-    "period": "Last 30 days, as displayed by Instagram on 19 December 2026",
+    "period": "Last 30 days, as displayed by Instagram on 20 December 2026",
     "source": "https://www.instagram.com/accounts/insights/?timeframe=30",
-    "views": 131846,
-    "viewers": 90180,
-    "interactions": 10004,
-    "accounts_engaged": 7048,
+    "views": 132028,
+    "viewers": 91248,
+    "interactions": 9954,
+    "accounts_engaged": 7080,
     "non_follower_view_share_percent": 97.1,
-    "profile_visits": 1432,
+    "profile_visits": 1820,
     "external_link_taps": 7,
-    "total_followers": 4685,
+    "total_followers": 4733,
     "note": "Follower total is current, not followers gained. Views are not unique people. Dashboard totals may include paid activity.",
-    "checked_at": "2026-12-19T05:05:47.539Z",
+    "checked_at": "2026-12-20T04:38:16.319Z",
     "period_start": null,
     "period_end": null,
-    "rounding": "Native integer totals and displayed percentage to one decimal. Calendar endpoints were absent from the selected window menu.",
-    "interactions_per_100_views": 7.6,
-    "followers_checked_at": "2026-12-19T05:05:47.539Z",
+    "rounding": "Native integer totals and displayed percentage to one decimal. The selected window did not expose calendar endpoints.",
+    "interactions_per_100_views": 7.5,
+    "followers_checked_at": "2026-12-20T04:38:16.319Z",
     "latest_period_access": {
-      "observed_at": "2026-12-19T05:05:47.539Z",
+      "observed_at": "2026-12-20T04:38:16.319Z",
       "status": "Verified in Instagram Insights",
       "action": "Updated period totals and current follower count. Calendar endpoints were not displayed."
     }
   },
   "youtube": {
     "handle": "YoursTrulyHQ",
-    "period_start": "2026-11-20",
-    "period_end": "2026-12-17",
+    "period_start": "2026-11-21",
+    "period_end": "2026-12-18",
     "source": "https://studio.youtube.com/channel/UCAIsLOKUoqi5aXzRFt3U-qQ/analytics/hub_overview",
-    "views": 26377,
-    "watch_hours": 69.8,
-    "net_subscriber_change": 32,
-    "total_subscribers": 129,
+    "views": 26560,
+    "watch_hours": 73.1,
+    "net_subscriber_change": 31,
+    "total_subscribers": 131,
     "note": "Subscriber total is current at observation. Period views, watch time and net subscriber change are from the Studio Advanced mode total. Channel totals can include multiple visibility states.",
-    "period": "20 November to 17 December 2026 (Last 28 days)",
-    "checked_at": "2026-12-19T05:09:09.828Z",
-    "rounding": "Exact Advanced mode view total. Watch time to one decimal and net subscriber change from the same Studio reporting window.",
-    "subscribers_checked_at": "2026-12-19T05:09:09.828Z"
+    "period": "21 November to 18 December 2026 (Last 28 days)",
+    "checked_at": "2026-12-20T04:45:26.324Z",
+    "rounding": "Exact Advanced mode view and subscriber-change totals. Studio displayed watch time to one decimal and the public channel displayed 131 subscribers.",
+    "subscribers_checked_at": "2026-12-20T04:37:10.719248+00:00",
+    "subscribers_source": "https://www.youtube.com/@YoursTrulyHQ"
   },
   "instagram_reels": [
     {
@@ -47,7 +48,7 @@
       "slug": "solitude",
       "displayed_views": "104K",
       "url": "https://www.instagram.com/reel/DeYdVUqCCw2/",
-      "checked_at": "2026-12-19T05:10:40.745Z",
+      "checked_at": "2026-12-20T04:48:23.653Z",
       "source": "https://www.instagram.com/yours_trulyhq/reels/",
       "definition": "Lifetime public reel view display. K suffix is retained without estimating an exact count."
     },
@@ -56,7 +57,7 @@
       "slug": "connection",
       "displayed_views": "122K",
       "url": "https://www.instagram.com/reel/De8OuaeCG-H/",
-      "checked_at": "2026-12-19T05:10:40.745Z",
+      "checked_at": "2026-12-20T04:48:23.653Z",
       "source": "https://www.instagram.com/yours_trulyhq/reels/",
       "definition": "Lifetime public reel view display. K suffix is retained without estimating an exact count."
     },
@@ -103,7 +104,7 @@
     }
   ],
   "refresh": "Static snapshot, not a live analytics connection. Public individual video views are lifetime display counts and not monthly totals.",
-  "verification_note": "Current Instagram followers and Connection/Solitude lifetime grid counts checked on 14 December 2026. Instagram period metrics retain the 23 November snapshot because native account Insights reports data unavailable. YouTube and other individual counts retain their own observed dates. Platform audiences remain separate.",
+  "verification_note": "Account metrics and individual media counts carry their own observation dates.",
   "instagram_reels_selection": "Three existing featured stories. Ranks compare only these selected reels; card order follows the portfolio layout.",
   "showcase": {
     "instagram": {

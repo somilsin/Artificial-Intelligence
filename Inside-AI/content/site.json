@@ -17,7 +17,7 @@
   },
   "newsletter_audience": {
     "subscribers": 817,
-    "observed_date": "19 December 2026"
+    "observed_date": "21 December 2026"
   },
   "channel_highlights": {
     "LinkedIn": [
@@ -310,6 +310,18 @@
       "image_alt": "Inside AI newsletter cover",
       "published": true,
       "substack": "https://thesomilsingh.substack.com/p/ai-quant-interview-01-how-did-my"
+    },
+    {
+      "part": "01",
+      "type": "Overview",
+      "model": "World models",
+      "series": "World Models",
+      "title": "World Models #01: Why can’t my model tell which way the cart is moving?",
+      "description": "The velocity missing from my state",
+      "image": "assets/linkedin-banner.png",
+      "image_alt": "Inside AI newsletter cover",
+      "published": true,
+      "substack": "https://thesomilsingh.substack.com/p/same-position-which-way-is-it-going"
     }
   ],
   "news": [

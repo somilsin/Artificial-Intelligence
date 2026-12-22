@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useState } from "react";
+import { registerDigits } from "../components/digits.js";
 import ParticleHead from "@/components/fx/ParticleHead";
 import SourcesPanel from "@/components/SourcesPanel";
 import InsideAIShowcase from "@/components/InsideAIShowcase";
@@ -477,6 +478,7 @@ function useReveal() {
 }
 
 function Index() {
+  useEffect(() => { registerDigits() }, []);
   const active = useActiveSection();
   useReveal();
 
@@ -620,6 +622,9 @@ function Index() {
         </div>
       </section>
 
+      <section id="vae-study" aria-label="Explore a variational autoencoder" className="mx-auto max-w-[1400px] px-6 pt-20 md:px-12">
+        {createElement("study-digits", { poster: import.meta.env.BASE_URL + "digits.webp" })}
+      </section>
       <InsideAIShowcase />
       <CreatorShowcase />
 

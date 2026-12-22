@@ -181,3 +181,22 @@
 @media (max-width: 700px) {
   .featured-media-grid, .creator-writing { grid-template-columns: 1fr; gap: 14px; }
 }
+
+/* Infinity, film study */
+.infinity-studio {display:grid;align-items:center;gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr)}
+.infinity-studio study-infinity {display:block;min-width:0}
+#instagram .short-play-label {background:#fff3d8;color:#161c24;padding:8px 12px;font-weight:700}
+@media(min-width:1051px){
+ .featured-media-grid {grid-template-columns:minmax(0,2.35fr) minmax(0,1fr)}
+ .featured-film {padding:clamp(16px,1.8vw,26px)}
+ .featured-film-title {min-height:100px;align-content:end}
+ .featured-media-grid .featured-player {aspect-ratio:3/4}
+}
+@media(max-width:1050px){
+ .featured-media-grid {grid-template-columns:1fr}
+ .featured-media-grid #youtube {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+}
+@media(max-width:700px){
+ .infinity-studio,.featured-media-grid #youtube {display:block}
+ .infinity-studio study-infinity {margin-bottom:14px}
+}

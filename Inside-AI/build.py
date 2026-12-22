@@ -149,6 +149,8 @@ page += f'''<a class="skip" href="#main">Skip to content</a>
 </nav></div></section>
 <div class="topic-ribbon" aria-label="Topics"><b>AI</b><span>Machine learning</span><span>Deep learning</span><span>Computer vision</span><span>Robotics</span></div>
 <section class="section library" id="library" aria-labelledby="library-title"><div class="wrap"><div class="section-head"><div><span class="label">01 / The model library</span><h2 class="display" id="library-title">One model. Two ways in.</h2></div><p class="section-note">Start with the overview and code. Then let’s connect the dots with the maths behind them.</p></div>
+<study-carts id="world-demo" poster="assets/carts.webp" style="display:block;margin:0 0 36px;scroll-margin-top:100px"></study-carts>
+<script src="assets/carts.js" defer></script>
 <div class="tools"><div class="filters" role="group" aria-label="Filter model notes"><button data-filter="All" aria-pressed="true">All notes</button><button data-filter="Overview" aria-pressed="false">Overview</button><button data-filter="Foundations" aria-pressed="false">Foundations</button></div>
 <label class="search" for="article-search">Search <input id="article-search" type="search" placeholder="Try KL divergence" autocomplete="off"></label></div>
 <p id="result-count" class="label" aria-live="polite">{len(cards)} notes</p><div class="cards">{''.join(cards)}</div><p id="no-results" class="empty" hidden>No notes match that search. Try VAE or clear the filter.</p>

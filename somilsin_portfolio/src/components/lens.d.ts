@@ -1,0 +1,1 @@
+export function drawLens(canvas:HTMLCanvasElement, gap:number, angle:number, roll:number, iris:number):void;

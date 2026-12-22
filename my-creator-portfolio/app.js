@@ -66,3 +66,37 @@ document.querySelectorAll('.load-video').forEach(button => {
     // The dated HTML snapshot stays readable when the evidence file is unavailable.
   }
 })();
+
+;(()=>{
+ const select=s=>document.querySelector(s);
+ const zone=select('.cine-stage3d'),scene=select('.cine-shell');
+ const tiles=[...zone.querySelectorAll('button')],open=select('.cine-play');
+ const films=['Rebirth','Solitude','Connection'];
+ const colors=[['#354d70','#bfdcff'],['#825942','#ffcf9b'],['#714355','#ffcfce']];
+ let current=1,swipe=null,skip=false;
+ function change(idx){
+  current=(idx+3)%3;
+  scene.style.setProperty('--haze',colors[current][0]);scene.style.setProperty('--tint',colors[current][1]);
+  tiles.forEach((item,i)=>{
+    let offset=(i-current+4)%3-1;
+    item.dataset.offset=offset;
+    item.setAttribute('aria-label',(offset?'Select ':'Open ')+films[i]);
+  });
+  select('.cine-current span').textContent='0'+(current+1)+' / 03';
+  select('.cine-current strong').textContent=select('.cine-play span').textContent=films[current];
+ }
+ function show(trigger){
+   const film=projects.find(p=>p.dataset.slug===films[current].toLowerCase());
+   if(!film)return;
+   lastTrigger=trigger;renderStory(film);dialog.showModal();select('#close-dialog').focus();
+ }
+ tiles.forEach((tile,i)=>tile.onclick=()=>{if(!skip){if(i===current)show(tile);else change(i)}});
+ open.onclick=()=>show(open);
+ select('.cine-next').onclick=()=>change(current+1);
+ select('.cine-prev').onclick=()=>change(current-1);
+ zone.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();change(current+(e.key==='ArrowRight'?1:-1))}};
+ zone.onpointerdown=e=>{swipe=e.clientX;skip=false};
+ zone.onpointerup=e=>{if(swipe!==null&&Math.abs(e.clientX-swipe)>30){skip=true;change(current+(e.clientX<swipe?1:-1));setTimeout(()=>{skip=false},250)}swipe=null};
+ zone.onpointercancel=()=>{swipe=null};
+ change(1)
+})();

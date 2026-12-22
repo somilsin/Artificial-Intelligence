@@ -15,20 +15,46 @@
   <meta property="og:image:alt" content="My Creator Portfolio by YoursTrulyHQ, beside an illustrated figure sitting on a glowing crescent moon.">
   <meta name="theme-color" content="#f2efe7"><meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script><script src="assets/infinity.js" defer></script>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="film.css"><script src="app.js" defer></script><script src="assets/infinity.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to the portfolio</a>
-  <header class="header wrap">
-    <a class="brand" href="#home" aria-label="YoursTrulyHQ home"><span class="brand-mark">y.</span><span>YOURS TRULY<span class="hq">HQ</span></span></a>
-    <nav aria-label="Main navigation"><a href="#work">Selected work</a><a href="#impact">Audience & impact</a><a href="#about">The story</a><a class="nav-youtube" href="#youtube">Videos</a><a class="nav-contact" href="#partnerships">Let’s collaborate <span aria-hidden="true">↗</span></a></nav>
-  </header>
   <main>
-    <section id="home" class="hero wrap">
+<div class="cine-shell" id="home">
+  <header class="cine-head">
+    <a class="cine-word" href="#home">YoursTruly<span>HQ.</span></a>
+    <nav class="cine-links" aria-label="Creator sections"><a href="#watch">Films</a><a href="#work">Stories</a><a href="#impact">Audience</a><a href="#partnerships">Collaborate</a></nav>
+    <nav class="duo-nav" aria-label="Switch portfolios"><a href="../portfolio/">Portfolio</a><a href="#home" aria-current="page">Creator</a></nav>
+  </header>
+  <section class="cine-stage" aria-label="Film gallery">
+    <div class="cine-type">
+      <div class="cine-over">SOMIL SINGH &nbsp; / &nbsp; VISUAL STORIES</div>
+      <h1>A world<br> worth <em>feeling.</em></h1>
+      <p>I make short films about emotion and the cosmos. Pick a story to see the artwork and watch a scene.</p>
+      <button type="button" class="cine-play">Explore <span>Solitude</span> &nbsp;↗</button>
+      <a class="cine-more" href="#watch">All films ↓</a>
+    </div>
+    <div class="cine-reel">
+      <div class="cine-stage3d" role="group" aria-label="Film covers. Use the arrow keys or swipe to change stories." tabindex="0">
+        <button data-film="0" data-offset="-1" aria-label="Select Rebirth"><img src="assets/rebirth-art.jpg" alt="Rebirth, a planet breaking apart"></button>
+        <button data-film="1" data-offset="0" aria-label="Open Solitude"><img src="assets/solitude-art.jpg" alt="Solitude, a figure seated on a ringed planet"></button>
+        <button data-film="2" data-offset="1" aria-label="Select Connection"><img src="assets/connection-art.jpg" alt="Connection, two hands reaching for each other"></button>
+      </div>
+      <div class="cine-footer">
+        <button class="cine-prev" aria-label="Previous film">←</button>
+        <div class="cine-current" aria-live="polite"><span>02 / 03</span><strong>Solitude</strong></div>
+        <button class="cine-next" aria-label="Next film">→</button>
+      </div>
+    </div>
+  </section>
+  <div class="cine-foot"><span>YOURS TRULY HQ</span><span>01 &nbsp; EMOTION &nbsp; / &nbsp; 02 &nbsp; SPACE</span><a href="#profiles">Find me online ↓</a></div>
+</div>
+
+    <section id="profiles" class="hero wrap">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span> CREATOR PORTFOLIO · SOMIL SINGH</p>
-        <h1>A world<br>worth <em>feeling.</em></h1>
-        <p class="hero-intro">I make short films and visual stories about emotion and the cosmos.</p>
+        <h2>Find my work.</h2>
+        
         <nav class="creator-platforms" aria-label="Find me on other platforms">
           <ul class="creator-platform-grid">
             <li><a class="creator-platform creator-platform-youtube" href="https://www.youtube.com/@YoursTrulyHQ"><strong>YouTube</strong><span>@YoursTrulyHQ</span><span class="creator-platform-arrow" aria-hidden="true">↗</span></a></li>

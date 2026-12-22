@@ -1,3 +1,4 @@
+import Optics from "../components/Optics";
 import { createFileRoute } from "@tanstack/react-router";
 import { createElement, useEffect, useState } from "react";
 import { registerDigits } from "../components/digits.js";
@@ -30,14 +31,15 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  { id: "inside-ai", label: "Inside AI" },
-  { id: "creator", label: "Creator" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-  { id: "stack", label: "Stack" },
-  { id: "credentials", label: "Credentials" },
-  { id: "sources", label: "Sources" },
-  { id: "contact", label: "Contact" },
+  {id:"experience",label:"Résumé"},
+  {id:"work",label:"Projects"},
+  {id:"vae-study",label:"VAE"},
+  {id:"stack",label:"Skills"},
+  {id:"credentials",label:"Education"},
+  {id:"sources",label:"Sources"},
+  {id:"inside-ai",label:"Inside AI"},
+  {id:"creator",label:"Creator"},
+  {id:"contact",label:"Contact"},
 ];
 
 const METRICS = [
@@ -478,190 +480,88 @@ function useReveal() {
 }
 
 function Index() {
+  const [portrait,setPortrait]=useState(false);
+  const [roles,setRoles]=useState(false);
+  const [projects,setProjects]=useState(false);
+  const featured=["Oracle · Primavera Cloud","Indian Institute of Science (IISc) Bangalore","Strand Life Sciences"];
+  const first=featured.map(company=>EXPERIENCE.find(c=>c.name===company)!);
+  const resume=[...first,...EXPERIENCE.filter(c=>!first.includes(c))];
   useEffect(() => { registerDigits() }, []);
   const active = useActiveSection();
   useReveal();
 
   return (
     <div id="top" className="page-in relative min-h-screen text-[color:var(--color-foreground)]">
-      {/* Top nav */}
-      <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-6 md:px-12">
-          <a href="#top" className="flex flex-col leading-none">
-            <span className="serif-display text-2xl tracking-[0.35em]">SOMIL</span>
-            <span className="mt-1 eyebrow text-[color:var(--color-primary)]">
-              AI · COMPUTER VISION · ROBOTICS
-            </span>
+<header className="ss-top">
+        <div className="ss-head">
+          <a href="#top" aria-label="Somil Singh home" className="ss-word">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+              <path d="M4 11 20 3l16 8-16 8zM4 20l16 8 16-8M4 29l16 8 16-8" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/>
+            </svg>
+            <span>Somil Singh</span>
           </a>
-          <nav aria-label="Main navigation" className="hidden gap-5 xl:flex">
-            {NAV.map((n) => (
-              <a
-                key={n.id}
-                href={`#${n.id}`}
-                className={`eyebrow transition-colors ${
-                  active === n.id
-                    ? "text-[color:var(--color-primary)]"
-                    : "text-[color:var(--color-foreground)]/70 hover:text-[color:var(--color-foreground)]"
-                }`}
-              >
-                {n.label}
-              </a>
-            ))}
+          <nav aria-label="Résumé sections" className="ss-links">
+            {NAV.filter(n => !['top','creator','vae-study','sources'].includes(n.id)).map(n=><a key={n.id} href={n.id==='inside-ai'?'../Inside-AI/':'#'+n.id} aria-current={active===n.id?'location':undefined}>{n.label}</a>)}
+          </nav>
+          <nav aria-label="Switch portfolios" className="ss-switch">
+            <a href="#top" aria-current="page">Portfolio</a>
+            <a href="../my-creator-portfolio/">Creator <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
-        <nav aria-label="Mobile section navigation" className="flex gap-5 overflow-x-auto px-6 pb-4 md:px-12 xl:hidden">
-          {NAV.map((n) => <a key={n.id} href={`#${n.id}`} className="eyebrow shrink-0 text-[color:var(--color-foreground)]/75">{n.label}</a>)}
-        </nav>
       </header>
-
-      {/* Right side scroll dots */}
-      <nav
-        className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-4 md:flex"
-        aria-label="Section progress"
-      >
-        {["top", ...NAV.map((n) => n.id)].map((id) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-label={id}
-            className={`h-2 w-2 rounded-full border transition-all ${
-              active === id
-                ? "border-[color:var(--color-primary)] bg-[color:var(--color-primary)] scale-125"
-                : "border-[color:var(--color-foreground)]/40 bg-transparent hover:border-[color:var(--color-foreground)]"
-            }`}
-          />
-        ))}
+      <main>
+      <section className="ss-front" aria-label="Profile">
+        <div className="ss-horizon" aria-hidden="true" />
+        {portrait && <div className="ss-portrait"><ParticleHead /></div>}
+        <div className="ss-hero">
+          <div className="ss-lead">
+            <div className="ss-kicker"><i></i> AI ENGINEER &nbsp; / &nbsp; BENGALURU, INDIA</div>
+            <h1>Somil <em>Singh<span>.</span></em></h1>
+            <p className="ss-summary">I build AI systems at Oracle. My research has taken me from 3D reconstruction at IISc to early cancer detection at Strand Life Sciences.</p>
+            <div className="ss-actions">
+              <a className="ss-primary" href="#experience">View résumé <span aria-hidden="true">↓</span></a>
+              <a href="#work">Projects <span aria-hidden="true">↘</span></a>
+            </div>
+            <nav className="ss-social" aria-label="My profiles">
+              <a href="https://github.com/somilsin" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/somil-singh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="mailto:thesomilsinghofficial@gmail.com">Email ↗</a>
+              <a className="ss-ai" href="../Inside-AI/">Inside AI ↗</a>
+            </nav>
+          </div>
+          <div className="ss-side">
+            <div className="ss-toolbar">
+              <div><span className="ss-pin" />{portrait?'Particle portrait':'Computer vision'}</div>
+              <button onClick={()=>setPortrait(!portrait)}>{portrait?'Show 3D lens':'View portrait'} ↗</button>
+            </div>
+            {!portrait ? <Optics/> : <div className="ss-alt"><span>Move your pointer across the portrait</span></div>}
+          </div>
+        </div>
+      </section>
+      <nav className="ss-info" aria-label="Areas of work">
+        <div>
+          <a href="#oracle"><small>01 &nbsp; / &nbsp; ENGINEERING</small><strong>Oracle</strong><span>Agentic AI and infrastructure ↗</span></a>
+          <a href="#iisc"><small>02 &nbsp; / &nbsp; VISION</small><strong>IISc Bangalore</strong><span>NeRF and 3D perception ↗</span></a>
+          <a href="#strand"><small>03 &nbsp; / &nbsp; RESEARCH</small><strong>Strand Life Sciences</strong><span>Machine learning in healthcare ↗</span></a>
+        </div>
       </nav>
 
-      {/* HERO */}
-      <section className="relative flex min-h-screen items-center overflow-hidden pt-32">
-        {/* Particle portrait · full-viewport-bleed. Particles fly across the
-            entire width and pass behind the left-anchored text column. */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <ParticleHead />
-        </div>
 
-        <div className="relative z-10 grid w-full grid-cols-1 gap-16 px-6 md:grid-cols-12 md:px-12">
-          <div className="md:col-span-6 lg:col-span-5 xl:col-span-4">
-            <p className="reveal serif-italic-accent text-lg md:text-xl">
-              AI and tech creator at Inside AI · Cloud and AI at Oracle.
-            </p>
-            <h1
-              className="reveal serif-display mt-8 text-[3.25rem] leading-[0.98] tracking-[-0.015em] md:mt-10 md:text-[5.5rem] lg:text-[6.25rem]"
-              data-reveal-delay="80"
-            >
-              Somil <em>Singh</em>.
-            </h1>
-            <div
-              className="reveal prose-editorial mt-10 max-w-[26rem] border-l border-[color:var(--color-border)] pl-6"
-              data-reveal-delay="160"
-            >
-              I love exploring AI and the universe and using what I learn to solve complex problems.
-              That curiosity has taken me from AI engineering at Oracle to NeRF research at IISc
-              and early cancer detection at Strand Life Sciences. I am also the founder of Inside AI,
-              where I share visual study notes, code and what I learn along the way.
-            </div>
-
-            <div className="reveal mt-10 flex flex-col gap-3" data-reveal-delay="240">
-              <a
-                href="mailto:thesomilsinghofficial@gmail.com"
-                className="inline-flex w-full items-center justify-center rounded-sm bg-[color:var(--color-primary)] px-6 py-4 eyebrow text-[color:var(--color-primary-foreground)] transition-all hover:opacity-90 sm:w-[360px]"
-              >
-                Get in touch
-              </a>
-              <a
-                href="#work"
-                className="inline-flex w-full items-center justify-center rounded-sm border border-[color:var(--color-foreground)]/40 px-6 py-4 eyebrow text-[color:var(--color-foreground)] transition-all hover:border-[color:var(--color-primary)] hover:text-[color:var(--color-primary)] sm:w-[360px]"
-              >
-                See the work
-              </a>
-              <nav aria-label="My portfolios" className="mt-2 flex flex-wrap gap-x-6 gap-y-3">
-                <a href="https://somilsin.github.io/Artificial-Intelligence/my-creator-portfolio/" className="eyebrow text-[color:var(--color-primary)]">My Creator Portfolio</a>
-                <a href="https://somilsin.github.io/Artificial-Intelligence/Inside-AI/" className="eyebrow text-[color:var(--color-primary)]">Inside AI Portfolio</a>
-              </nav>
-            </div>
-
-            <div className="reveal mt-10 flex items-center gap-8" data-reveal-delay="320">
-              <a
-                href="https://www.linkedin.com/in/somil-singh/"
-                target="_blank"
-                rel="noreferrer"
-                className="eyebrow border-b border-[color:var(--color-foreground)]/40 pb-1 transition-colors hover:border-[color:var(--color-primary)] hover:text-[color:var(--color-primary)]"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/somilsin"
-                target="_blank"
-                rel="noreferrer"
-                className="eyebrow border-b border-[color:var(--color-foreground)]/40 pb-1 transition-colors hover:border-[color:var(--color-primary)] hover:text-[color:var(--color-primary)]"
-              >
-                GitHub
-              </a>
-              <a
-                href="mailto:thesomilsinghofficial@gmail.com"
-                className="eyebrow border-b border-[color:var(--color-foreground)]/40 pb-1 transition-colors hover:border-[color:var(--color-primary)] hover:text-[color:var(--color-primary)]"
-              >
-                Email
-              </a>
-            </div>
-
-            <p
-              className="reveal mt-10 text-sm text-[color:var(--color-foreground)]/60"
-              data-reveal-delay="400"
-            >
-              Bengaluru, India · +91 991 690 6693
-            </p>
-          </div>
-          <div className="hidden md:col-span-6 md:block lg:col-span-7 xl:col-span-8" />
-        </div>
-
-        <div className="pointer-events-none absolute bottom-8 right-16 hidden items-center gap-4 md:flex">
-          <span className="h-px w-16 bg-[color:var(--color-foreground)]/40" />
-          <span className="eyebrow text-[color:var(--color-foreground)]/60">Scroll</span>
-        </div>
-      </section>
-
-      <section id="vae-study" aria-label="Explore a variational autoencoder" className="mx-auto max-w-[1400px] px-6 pt-20 md:px-12">
-        {createElement("study-digits", { poster: import.meta.env.BASE_URL + "digits.webp" })}
-      </section>
-      <InsideAIShowcase />
-      <CreatorShowcase />
-
-      {/* METRICS */}
-      <section className="relative px-6 pt-24 md:px-12">
-        <div className="mx-auto grid max-w-[1400px] gap-8 border-t border-[color:var(--color-border)] pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {METRICS.map((m, i) => (
-            <div key={m.value} className="reveal" data-reveal-delay={i * 90}>
-              <p className="serif-display text-4xl text-[color:var(--color-primary)] md:text-5xl">
-                {m.value}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-foreground)]/70">
-                {m.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <SectionDivider numeral="I" kicker="Where the work happens" index="01" />
 
       {/* EXPERIENCE */}
       <section id="experience" className="relative px-6 py-24 md:px-12">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="reveal serif-display max-w-4xl text-4xl leading-[1.02] md:text-6xl lg:text-7xl">
-            Research, engineering and <em className="text-[color:var(--color-primary)]">learning</em>{" "}
-            in public.
+            Experience <em>and research.</em>
           </h2>
           <p className="reveal prose-editorial mt-6 max-w-xl" data-reveal-delay="100">
-            My work spans AI infrastructure at Oracle, early cancer detection research and
-            3D perception at IISc. Inside AI is where I turn that curiosity into shared learning.
+            Explore my engineering roles and research internships. For the code and published work, see <a className="underline" href="#work">my projects</a>.
           </p>
 
-          <div className="mt-16 space-y-14">
-            {EXPERIENCE.map((c) => (
+          <div id="roles" className={"mt-12 space-y-14 "+(roles?"":"ss-collapsed")}>
+            {resume.map((c,i) => (
               <article
-                key={c.name}
+                key={c.name+c.role+i} id={["oracle","iisc","strand"][i]}
                 className="reveal grid gap-8 border-t border-[color:var(--color-border)] pt-10 md:grid-cols-12"
               >
                 <div className="md:col-span-3">
@@ -692,7 +592,8 @@ function Index() {
                 </div>
               </article>
             ))}
-          </div>
+          </div> 
+          <button type="button" className="ss-more" aria-controls="roles" aria-expanded={roles} onClick={()=>setRoles(!roles)}>{roles?"Show fewer roles ↑":"Show all "+resume.length+" roles ↓"}</button>
         </div>
       </section>
 
@@ -702,14 +603,14 @@ function Index() {
       <section id="work" className="relative px-6 py-24 md:px-12">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="reveal serif-display max-w-4xl text-4xl leading-[1.02] md:text-6xl lg:text-7xl">
-            The <em className="text-[color:var(--color-primary)]">work</em> itself.
+            Selected <em>projects.</em>
           </h2>
           <p className="reveal prose-editorial mt-6 max-w-xl" data-reveal-delay="100">
             One coauthored publication and four organised GitHub categories. Explore the code,
             study notes and recorded experiments behind the work.
           </p>
 
-          <div className="mt-16 space-y-0">
+          <div id="projects" className={"mt-12 space-y-0 "+(projects?"":"ss-collapsed")}>
             {WORK.map((p) => (
               <article
                 key={p.n}
@@ -749,8 +650,13 @@ function Index() {
                 </div>
               </article>
             ))}
-          </div>
+          </div> 
+          <button type="button" className="ss-more" aria-controls="projects" aria-expanded={projects} onClick={()=>setProjects(!projects)}>{projects?"Show fewer projects ↑":"Show all "+WORK.length+" projects ↓"}</button>
         </div>
+      </section>
+
+      <section id="vae-study" aria-label="Explore a variational autoencoder" className="mx-auto max-w-[1400px] px-6 pt-20 md:px-12">
+        {createElement("study-digits", { poster: import.meta.env.BASE_URL + "digits.webp" })}
       </section>
 
       <SectionDivider numeral="III" kicker="What I build with" index="03" />
@@ -810,6 +716,25 @@ function Index() {
         <SourcesPanel />
       </section>
 
+      {/* METRICS */}
+      <section className="relative px-6 pt-24 md:px-12">
+        <div className="mx-auto grid max-w-[1400px] gap-8 border-t border-[color:var(--color-border)] pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          {METRICS.map((m, i) => (
+            <div key={m.value} className="reveal" data-reveal-delay={i * 90}>
+              <p className="serif-display text-4xl text-[color:var(--color-primary)] md:text-5xl">
+                {m.value}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-foreground)]/70">
+                {m.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <InsideAIShowcase />
+      <CreatorShowcase />
+
       <SectionDivider numeral="VI" kicker="Let's talk" index="06" />
 
       {/* CONTACT */}
@@ -851,6 +776,7 @@ function Index() {
         </div>
       </section>
 
+      </main>
       <footer className="border-t border-[color:var(--color-border)] px-6 py-10 md:px-12">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4">
           <p className="eyebrow text-[color:var(--color-foreground)]/60">

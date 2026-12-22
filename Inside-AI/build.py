@@ -134,9 +134,36 @@ for platform, examples in data['channel_highlights'].items():
 page = head('Inside AI | Model Explainers and AI Study Notes', data['description'], data['proposed_site_url'], 'inside-ai-featured.jpg')
 page += f'''<a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#main"><img src="assets/inside-ai-logo.png" alt="" width="49" height="49">Inside AI</a>
-<div class="navlinks"><a href="#library">Library</a><a href="#news">World AI</a><a href="#services">Services</a><a href="#about">About</a><a class="outline" href="#channels">Find me ↗</a></div></nav></header>
-<main id="main"><section class="hero" aria-labelledby="hero-title"><div class="hero-inner"><div class="label">A public learning journal · Somil Singh</div>
-<h1 class="display" id="hero-title"><span>Learn it.</span><span>Build it.</span><span><em>Explain it.</em></span></h1>
+<div class="navlinks"><a href="#library">Library</a><a href="#news">World AI</a><a href="#services">Services</a><a href="../portfolio/">Portfolio ↗</a><a href="#about">About</a><a class="outline" href="#channels">Find me ↗</a></div></nav></header>
+<main id="main"><script defer src="assets/noise.js"></script><section class="noise-exhibit" aria-labelledby="noise-title">
+ <div class="noise-intro">
+   <div class="lab-tag">INTERACTIVE NOTES &nbsp; / &nbsp; DIFFUSION</div>
+   <h1 id="noise-title">Where did the <em>clusters go?</em></h1>
+   <p>Start with four groups of points. Add noise and watch the groups overlap. Can you still tell where a point started?</p>
+   <a class="lab-read" href="https://thesomilsingh.substack.com/p/how-a-diffusion-model-learns-to-turn" target="_blank" rel="noopener">Read my diffusion note ↗</a>
+   <a class="lab-browse" href="#library">All notes ↓</a>
+ </div>
+ <div class="noise-plot">
+   <div class="noise-label"><span>3D &nbsp; / &nbsp; FOUR CLUSTERS</span><button type="button" id="lab-reset">Reset ↺</button></div>
+   <canvas width="1260" height="994" role="img" aria-label="Four groups of points spreading out and mixing as the noise level increases"></canvas>
+   <div class="noise-tools">
+    <div class="lab-row"><label for="lab-noise">Noise variance</label><output for="lab-noise" id="lab-level">28%</output></div>
+    <input type="range" id="lab-noise" min="0" max="100" step="1" value="28">
+    <div class="lab-row"><div class="lab-pills" role="group" aria-label="Highlight one starting group"><button aria-pressed="true">All</button><button aria-pressed="false">A</button><button aria-pressed="false">B</button><button aria-pressed="false">C</button><button aria-pressed="false">D</button></div>
+     <button id="lab-turn" aria-label="Rotate the point cloud">Turn ↻</button>
+    </div>
+    <p class="lab-caption" aria-live="polite">Colour marks the starting group. Drag the cloud to rotate.</p>
+   </div>
+ </div>
+ <details class="lab-method"><summary>What am I looking at?</summary>
+   <p>This is an illustration of forward diffusion. I start with four synthetic clusters in 3D and mix each point with a fixed sample of Gaussian noise.</p>
+   <p><code>x(s) = √(1 − s) x₀ + √s ε</code></p>
+   <p>The slider sets s, the fraction of unit noise variance. At 100%, only noise remains. The colours remember the original groups so you can track them. Moving the slider back replays the same samples. A trained model would have to estimate what to remove.</p>
+   <a href="https://thesomilsingh.substack.com/p/why-predicting-noise-gives-a-diffusion" target="_blank" rel="noopener">How does a model learn the reverse step? ↗</a>
+ </details>
+</section>
+<section class="hero journal-intro" aria-labelledby="hero-title"><div class="hero-inner"><div class="label">A public learning journal · Somil Singh</div>
+<h2 class="journal-title" id="hero-title">Learn it. Build it. <em>Explain it.</em></h2>
 <p>Sharing what I learn from the ground up, with diagrams and code to help you build projects and get interview ready alongside me.</p>
 <div class="actions"><a class="button primary" href="#library">Read the model notes ↗</a><a class="button" href="#news">Explore world AI ↓</a></div>
 <nav class="hero-channels" aria-label="Follow Inside AI">

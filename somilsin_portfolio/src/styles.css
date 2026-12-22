@@ -438,3 +438,22 @@
   color: transparent;
   animation: shimmer 8s linear infinite;
 }
+
+/* Fit the creator wordmark to its own column even while web fonts are unavailable. */
+#creator-title {
+  overflow-wrap: anywhere;
+}
+@supports (container-type: inline-size) and selector(div:has(> #creator-title)) {
+  #creator div:has(> #creator-title) {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  #creator-title {
+    font-size: min(3rem, 14cqi);
+  }
+  @media (min-width: 48rem) {
+    #creator-title {
+      font-size: min(4.5rem, 14cqi);
+    }
+  }
+}

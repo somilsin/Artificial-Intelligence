@@ -1,0 +1,1 @@
+export function instrument(canvas:HTMLCanvasElement, model:number, sep:number, az:number, amount:number):void;

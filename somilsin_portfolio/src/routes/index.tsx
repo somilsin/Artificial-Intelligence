@@ -531,7 +531,7 @@ function Index() {
           </div>
           <div className="ss-side">
             <div className="ss-toolbar">
-              <div><span className="ss-pin" />{portrait?'Particle portrait':'Computer vision'}</div>
+              <div><span className="ss-pin" />{portrait?'Particle portrait':'Interactive models'}</div>
               <button onClick={()=>setPortrait(!portrait)}>{portrait?'Show 3D lens':'View portrait'} ↗</button>
             </div>
             {!portrait ? <Optics/> : <div className="ss-alt"><span>Move your pointer across the portrait</span></div>}

@@ -16,8 +16,8 @@
     "email": "mailto:insideaicosmos@gmail.com"
   },
   "newsletter_audience": {
-    "subscribers": 817,
-    "observed_date": "21 December 2026"
+    "subscribers": 818,
+    "observed_date": "22 December 2026"
   },
   "channel_highlights": {
     "LinkedIn": [
@@ -322,6 +322,18 @@
       "image_alt": "Inside AI newsletter cover",
       "published": true,
       "substack": "https://thesomilsingh.substack.com/p/same-position-which-way-is-it-going"
+    },
+    {
+      "part": "02",
+      "type": "Overview",
+      "model": "World models",
+      "series": "World Models",
+      "title": "World Models #02: Why can two models fit my data perfectly and disagree on what an intervention will do?",
+      "description": "My average future needs an explanation",
+      "image": "assets/linkedin-banner.png",
+      "image_alt": "Inside AI newsletter cover",
+      "published": true,
+      "substack": "https://thesomilsingh.substack.com/p/one-cart-two-actions-and-a-third"
     }
   ],
   "news": [

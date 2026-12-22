@@ -11,6 +11,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
+      client: { entry: "./pages-client.tsx" },
       spa: {
         enabled: true,
         prerender: {

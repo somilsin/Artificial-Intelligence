@@ -50,7 +50,7 @@ document.querySelectorAll('.load-video').forEach(button => {
     const metrics = await response.json();
     const date = value => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
     const period = (id, value, label) => {
-      if (!Number.isFinite(value)) return;
+      if (!Number.isFinite(value) && typeof value !== 'string') return;
       const target = document.getElementById(id);
       const detail = document.createElement('small');
       detail.textContent = label;
@@ -58,7 +58,7 @@ document.querySelectorAll('.load-video').forEach(button => {
     };
     document.getElementById('metrics-checked').textContent = `Sources checked ${date(metrics.checked_at)}`;
     period('instagram-period', metrics.instagram.views, `${metrics.instagram.period_start && metrics.instagram.period_end ? `${date(metrics.instagram.period_start)} to ${date(metrics.instagram.period_end)}` : 'Last 30 days'}, checked ${date(metrics.instagram.checked_at)}`);
-    period('youtube-period', metrics.youtube.views, `${date(metrics.youtube.period_start)} to ${date(metrics.youtube.period_end)}`);
+    period('youtube-period', metrics.youtube.displayed_views ?? metrics.youtube.views, `${date(metrics.youtube.period_start)} to ${date(metrics.youtube.period_end)}`);
     document.getElementById('current-audiences').textContent = `${metrics.instagram.total_followers.toLocaleString('en-GB')} Instagram followers, checked ${date(metrics.instagram.followers_checked_at || metrics.instagram.checked_at)}. ${metrics.youtube.total_subscribers.toLocaleString('en-GB')} YouTube subscribers, checked ${date(metrics.youtube.subscribers_checked_at || metrics.youtube.checked_at)}.`;
     const selected = ['connection', 'solitude'].map(slug => metrics.instagram_reels.find(reel => reel.slug === slug)).filter(Boolean);
     document.getElementById('instagram-lifetime').textContent = 'My selected Instagram reels: ' + selected.map(reel => `${reel.slug[0].toUpperCase() + reel.slug.slice(1)} has ${reel.displayed_views} lifetime views, checked ${date(reel.checked_at)}`).join('. ') + '.';
